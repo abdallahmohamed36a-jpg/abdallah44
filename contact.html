@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>تواصل معي</title>
+    <link rel="stylesheet" href="p2.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="about.html">من أنا</a>
+    <a href="skills.html">المهارات</a>
+    <a href="contact.html">تواصل</a>
+</nav>
+
+<div class="container">
+    <h1>تواصل معي</h1>
+
+    <form class="contact-form" onsubmit="sendWhatsApp(); return false;">
+        <input type="text" id="name" placeholder="اسمك" required>
+        <input type="email" id="email" placeholder="بريدك الإلكتروني" required>
+        <textarea id="message" rows="4" placeholder="رسالتك" required></textarea>
+        <button type="submit">إرسال على واتساب</button>
+    </form>
+</div>
+
+<script>
+function sendWhatsApp() {
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var message = document.getElementById("message").value;
+
+    // 👇 حط رقمك هنا
+    var phoneNumber = "01101814802";
+
+    var text =
+        "الاسم: " + name + "\n" +
+        "الإيميل: " + email + "\n" +
+        "الرسالة: " + message;
+
+    var url = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(text);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
